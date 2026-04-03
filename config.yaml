@@ -1,0 +1,44 @@
+app:
+  host: "0.0.0.0"
+  port: 6957
+  # Часовой пояс для определения времени суток
+  timezone: "Europe/Moscow"
+  url_prefix: "/gameboost"
+  # Прокси для ТГ бота (если не работает без них)
+  bot_proxy: ""
+
+database:
+  url: "sqlite://db.sqlite3"
+
+redis:
+  url: "redis://127.0.0.1:6379/0"
+  wakeup_key: "gameboost:orders:wakeup"
+  wakeup_ttl_seconds: 120
+
+gameboost:
+  api_base_url: "https://api.gameboost.com/v2"
+  api_base_url_debug: ""
+
+telegram:
+  # Кому отправлять уведомления в ТГ
+  chat_id: 5144297323
+
+# Сообщения на gameboost
+messages:
+  day: "Здравствуйте. Ожидайте ответа оператора."
+  night: "Здравствуйте. Сейчас ночное время, мы подключимся при первой возможности."
+
+loop:
+  sleep_seconds: 1
+  db_check_interval_seconds: 30
+
+delivery:
+  # Сколько секунд пытаться выполнить доставки в gameboost и тг
+  retry_window_seconds: 3600
+  # Минимальный интервал секунд между попытками доставки
+  default_retry_delay_seconds: 10
+  # Максимальный интервал секунд между попытками доставки
+  max_retry_delay_seconds: 300
+  process_batch_limit: 100
+
+debug: False
