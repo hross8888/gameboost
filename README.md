@@ -99,5 +99,5 @@ aerich init-db
 
 ```bash
 sudo systemctl restart nginx
-sudo servise supervisor restart
+sudo service supervisor restart
 ```
